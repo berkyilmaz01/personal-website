@@ -1,32 +1,3 @@
-// Add faint stars above the photograph. Keep the pattern still as the page scrolls.
-const stars = document.querySelector('.stars');
-function drawStars() {
-  const width = stars.clientWidth;
-  const height = stars.clientHeight;
-  const scale = Math.min(window.devicePixelRatio, 2);
-  stars.width = width * scale;
-  stars.height = height * scale;
-  const context = stars.getContext('2d');
-  if (!context) return;
-  context.scale(scale, scale);
-  let seed = 7439;
-  function random() {
-    seed = seed * 16807 % 2147483647;
-    return seed / 2147483647;
-  }
-  for (let n = 0; n < width * height / 2700; n++) {
-    const x = random() * width;
-    const y = random() * height;
-    const dim = Math.abs(x / width - .5) < .22 ? .48 : 1;
-    context.globalAlpha = dim * (.18 + random() * .62);
-    context.fillStyle = '#d8eaff';
-    context.beginPath();
-    context.arc(x, y, .28 + random() ** 3 * .75, 0, Math.PI * 2);
-    context.fill();
-  }
-}
-new ResizeObserver(drawStars).observe(stars);
-
 document.querySelector('#year').textContent = new Date().getFullYear();
 const header = document.querySelector('.header');
 const toggle = header.querySelector('.menu-toggle');
@@ -109,7 +80,12 @@ cards.forEach((card, index) => {
     const link = dialog.querySelector('a');
     link.href = card.href;
     link.querySelector('span').textContent = link.hostname === 'github.com' ? 'View on GitHub' : 'Visit Noah Labs';
-    dialog.querySelector('img').src = card.querySelector('img').src;
+    const artwork = card.querySelector('.sculpture');
+    const preview = dialog.querySelector('.detail-image');
+    const size = artwork.width;
+    preview.width = preview.height = size;
+    preview.dataset.art = artwork.dataset.art;
+    preview.getContext('2d').drawImage(artwork, 0, size/2 - artwork.height*.583);
     dialog.querySelector('.category').textContent = card.querySelector('.category').textContent;
     dialog.querySelector('h2').textContent = card.querySelector('h3').textContent;
     dialog.querySelector('.description').replaceChildren(card.nextElementSibling.content.cloneNode(true));
@@ -127,3 +103,12 @@ dialog.querySelector('.close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
+
+const sfTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit'
+});
+function updateTime() {
+  document.querySelector('.local-time').textContent = sfTime.format(new Date());
+}
+updateTime();
+setInterval(updateTime, 15000);
