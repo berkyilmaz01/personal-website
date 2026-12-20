@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Berk Yilmaz — Co-founder &amp; CTO at Noah Labs</title>
+  <meta name="description" content="Berk Yilmaz, co-founder and CTO at Noah Labs. Selected projects and research in AI developer tools, event cameras, and machine learning.">
+  <link rel="icon" type="image/svg+xml" href="assets/by.svg">
+  <link rel="preload" href="assets/hero.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-row">
+      <a href="#overview" class="brand" aria-label="Berk Yilmaz home"><img width="40" height="25" src="assets/by.svg" alt=""></a>
+      <nav aria-label="Main" id="navigation">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#about">About</a>
+      </nav>
+      <a href="#contact" class="contact-button">Get in touch<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="overview" aria-labelledby="name" class="hero">
+      <img src="assets/hero.webp" class="earth" alt="" fetchpriority="high" width="1983" height="793">
+      <canvas class="stars" aria-hidden="true"></canvas>
+      <div class="intro">
+        <h1 id="name">Berk Yilmaz</h1>
+        <p>Co-founder &amp; CTO at Noah Labs</p>
+        <div class="actions">
+          <a href="#work" class="pill">View my work</a>
+          <a href="#about" class="link">About me<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
+        </div>
+      </div>
+      <a class="next-section" href="#work" aria-label="Scroll to selected work"><svg class="icon down" aria-hidden="true"><use href="#chevron"/></svg></a>
+    </section>
+
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="work-title">Selected work.</h2>
+          <div class="gallery-controls">
+            <button class="circle previous" aria-label="Previous project" aria-controls="projects" disabled><svg class="icon left" aria-hidden="true"><use href="#chevron"/></svg></button>
+            <button class="circle next" aria-label="Next project" aria-controls="projects"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+          </div>
+        </div>
+        <ul class="gallery" id="projects" aria-label="Project gallery">
+          <li>
+            <a class="card" href="https://www.noahlabs.ai/">
+              <img src="assets/sentinel.webp" alt="" width="1122" height="1402">
+              <span class="category">Noah Labs</span>
+              <h3>Sentinel</h3>
+              <span class="circle"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+            </a>
+            <template>
+              <p>How do you bring AI into a codebase that can’t leave the building?</p>
+              <p>At Noah Labs, I lead engineering for Sentinel, a development environment that runs inside an organization’s own network. Engineers can ask it to explain legacy code, propose a change, and run tests without sending source files to a cloud service.</p>
+              <p>One part of that work is making changes easy to review. Sentinel keeps the code diff, verification results, and a record of what the agent did together.</p>
+            </template>
+          </li>
+          <li>
+            <a class="card light" href="https://github.com/berkyilmaz01/SNN-SPACE">
+              <img src="assets/space.webp" alt="" width="1122" height="1402">
+              <span class="category">Satellite detection</span>
+              <h3>SNN-Space</h3>
+              <span class="circle"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+            </a>
+            <template>
+              <p>A satellite can occupy just one to five pixels in an image of the night sky.</p>
+              <p>An event camera records changes in brightness. A moving satellite leaves a trail of events while a stationary star produces very few.</p>
+              <p>I adapted a spiking neural network to pick out those trails. A high-resolution detection layer keeps tiny targets visible as the network processes the scene.</p>
+            </template>
+          </li>
+          <li>
+            <a class="card" href="https://github.com/berkyilmaz01/snnCLIP">
+              <img src="assets/vision.webp" alt="" width="1122" height="1402">
+              <span class="category">Image reconstruction</span>
+              <h3>SNN-CLIP</h3>
+              <span class="circle"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+            </a>
+            <template>
+              <p>What does a scene look like when all you have is a list of pixels that changed?</p>
+              <p>This is my implementation of SNN-CLIP, a method for reconstructing images from event cameras. A spiking neural network first learns to turn the events into an image.</p>
+              <p>In the next two stages, a vision-language model learns to distinguish clear reconstructions from poor ones and uses that signal to guide the network.</p>
+            </template>
+          </li>
+          <li>
+            <a class="card light" href="https://github.com/berkyilmaz01/DVBridge">
+              <img src="assets/bridge.webp" alt="" width="1122" height="1402" loading="lazy">
+              <span class="category">Camera software</span>
+              <h3>DVBridge</h3>
+              <span class="circle"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+            </a>
+            <template>
+              <p>A new camera prototype is easier to test when you can see what the sensor sees.</p>
+              <p>I built DVBridge to connect custom event cameras to iniVation’s DV software. It receives binary data over a network and unpacks the position, time, and polarity of each brightness change.</p>
+              <p>The resulting AEDAT4 stream can be viewed live or saved for later analysis.</p>
+            </template>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="research" class="research section wrap" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title">Research.</h2>
+        <a class="link" href="https://www.alphaxiv.org/@berk-yilmaz" target="_blank" rel="noopener">All papers<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <ul class="papers">
+        <li>
+          <a href="https://arxiv.org/abs/2506.16419" target="_blank" rel="noopener">
+            <span class="topic">Language models</span>
+            <div>
+              <h3>Routing in mixture-of-experts models</h3>
+              <p>We compared six ways to match each token with an expert, measuring speed and how evenly the work was shared.</p>
+            </div>
+            <span class="source">arXiv, 2025<svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2506.18220" target="_blank" rel="noopener">
+            <span class="topic">Computer vision</span>
+            <div>
+              <h3>Retinal image analysis on a Jetson Nano</h3>
+              <p>We trained a small image classifier to learn from a much larger vision transformer so it could run on a low-power device.</p>
+            </div>
+            <span class="source">arXiv, 2025<svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2506.15880" target="_blank" rel="noopener">
+            <span class="topic">Reinforcement learning</span>
+            <div>
+              <h3>Teaching a neural network to play Xiangqi</h3>
+              <p>We combined self-play with Monte Carlo tree search to help an agent plan its next move in Chinese chess.</p>
+            </div>
+            <span class="source">arXiv, 2025<svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about" class="about section" aria-labelledby="about-title">
+      <div class="wrap bio">
+        <div class="identity">
+          <img src="assets/berk.jpg" alt="Berk Yilmaz" width="176" height="176">
+          <p>San Francisco, CA</p>
+        </div>
+        <div class="story">
+          <h2 id="about-title">About me.</h2>
+          <p>I’m Berk, an engineer and co-founder of Noah Labs. I lead the team building Sentinel, an AI coding tool for engineers who work on private networks.</p>
+          <p>I grew up in Türkiye and studied electrical engineering at Columbia. Along the way, I worked on a NASA-supported project exploring how to join metal parts in orbit. These days I’m interested in how engineers can check the work of AI agents before the code ships.</p>
+          <a class="link" href="https://coruzant.com/transcripts/berk-yilmaz-podcast-transcript/" target="_blank" rel="noopener">My conversation with The Digital Executive<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-row">
+        <h2>Get in touch.</h2>
+        <div class="actions">
+          <a class="pill" href="https://www.linkedin.com/in/berkyy/" target="_blank" rel="noopener">LinkedIn<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="link" href="https://github.com/berkyilmaz01" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <div class="end-row">
+        <span>© <span id="year">2026</span> Berk Yilmaz</span>
+        <a href="#overview">Back to top<svg class="icon up" aria-hidden="true"><use href="#chevron"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="project" aria-labelledby="project-title">
+    <div class="detail">
+      <button class="circle close" type="button" autofocus aria-label="Close project"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+      <img class="detail-image" alt="">
+      <div class="detail-copy">
+        <span class="category"></span>
+        <h2 id="project-title"></h2>
+        <div class="description"></div>
+        <a class="link" target="_blank" rel="noopener"><span></span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
