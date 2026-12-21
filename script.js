@@ -15,7 +15,7 @@ toggle.addEventListener('click', () => {
   if (open) navigation[0].focus({ preventScroll: true });
 });
 document.addEventListener('click', event => {
-  if (!toggle.contains(event.target)) setMenu(false);
+  if (header.classList.contains('menu-open') && !toggle.contains(event.target)) setMenu(false);
 });
 header.addEventListener('focusout', event => {
   if (!header.contains(event.relatedTarget)) setMenu(false);
@@ -28,37 +28,52 @@ document.addEventListener('keydown', event => {
 });
 window.matchMedia('(max-width: 720px)').addEventListener('change', () => setMenu(false));
 
+// Cache section positions on layout changes. Scrolling only compares numbers.
+let thresholds = [], current = 0, bottom = 0;
 function indicateSection() {
-  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-  let visible = 0;
-  sections.forEach((section, i) => {
-    if (atEnd || section.getBoundingClientRect().top <= window.innerHeight * .3) visible = i;
-  });
-  navigation.forEach((link, i) => {
-    if (i === visible) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  const scroll = window.scrollY;
+  let index = sections.length-1;
+  if (scroll < bottom) {
+    while (index > 0 && scroll < thresholds[index]) index--;
+  }
+  if (index === current) return;
+  navigation[current]?.removeAttribute('aria-current');
+  navigation[index].setAttribute('aria-current', 'location');
+  current = index;
+}
+function measureSections() {
+  const line = window.innerHeight*.3;
+  thresholds = sections.map(section => section.offsetTop-line);
+  bottom = document.documentElement.scrollHeight-window.innerHeight-3;
+  indicateSection();
 }
 window.addEventListener('scroll', indicateSection, { passive: true });
-window.addEventListener('resize', indicateSection);
-indicateSection();
+window.addEventListener('resize', measureSections);
+const sectionObserver = new ResizeObserver(measureSections);
+sections.forEach(section => sectionObserver.observe(section));
+measureSections();
 
 const gallery = document.querySelector('.gallery');
 const previous = document.querySelector('.previous');
 const next = document.querySelector('.next');
+let stride, maxScroll;
 function updateControls() {
-  previous.disabled = gallery.scrollLeft <= 1;
-  next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+  const left = gallery.scrollLeft;
+  const first = left <= 1;
+  const last = left >= maxScroll - 1;
+  if (previous.disabled !== first) previous.disabled = first;
+  if (next.disabled !== last) next.disabled = last;
 }
-function step(direction) {
+function measureGallery() {
   const gap = parseFloat(getComputedStyle(gallery).columnGap);
-  const stride = gallery.firstElementChild.getBoundingClientRect().width + gap;
-  gallery.scrollBy({ left: direction * stride });
+  stride = gallery.firstElementChild.getBoundingClientRect().width + gap;
+  maxScroll = gallery.scrollWidth-gallery.clientWidth;
+  updateControls();
 }
-previous.addEventListener('click', () => step(-1));
-next.addEventListener('click', () => step(1));
+previous.addEventListener('click', () => gallery.scrollBy({ left: -stride }));
+next.addEventListener('click', () => gallery.scrollBy({ left: stride }));
 gallery.addEventListener('scroll', updateControls, { passive: true });
-new ResizeObserver(updateControls).observe(gallery);
+new ResizeObserver(measureGallery).observe(gallery);
 
 // Each card is a link to the original project even without JavaScript.
 const dialog = document.querySelector('#project');
@@ -84,8 +99,17 @@ cards.forEach((card, index) => {
     const preview = dialog.querySelector('.detail-image');
     const size = artwork.width;
     preview.width = preview.height = size;
-    preview.dataset.art = artwork.dataset.art;
-    preview.getContext('2d').drawImage(artwork, 0, size/2 - artwork.height*.583);
+    preview.dataset.art = card.dataset.art;
+    const poster = card.querySelector('.poster');
+    const ctx = preview.getContext('2d');
+    const offset = size/2 - artwork.height*.583;
+    function snapshot() {
+      if (preview.dataset.art !== card.dataset.art) return;
+      if (poster.naturalWidth) ctx.drawImage(poster, 0, offset, size, artwork.height);
+      ctx.drawImage(artwork, 0, offset);
+    }
+    if (!poster.complete) poster.addEventListener('load', snapshot, {once: true});
+    snapshot();
     dialog.querySelector('.category').textContent = card.querySelector('.category').textContent;
     dialog.querySelector('h2').textContent = card.querySelector('h3').textContent;
     dialog.querySelector('.description').replaceChildren(card.nextElementSibling.content.cloneNode(true));
@@ -111,4 +135,7 @@ function updateTime() {
   document.querySelector('.local-time').textContent = sfTime.format(new Date());
 }
 updateTime();
-setInterval(updateTime, 15000);
+setTimeout(() => {
+  updateTime();
+  setInterval(updateTime, 60000);
+}, 60000 - Date.now() % 60000);

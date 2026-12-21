@@ -5,17 +5,17 @@ A responsive personal portfolio with selected projects, research, and a short bi
 ## Making changes
 
 - Edit the copy, project links, and papers in `index.html`. Each project has an anchor for the card and a neighboring `template` for its detail view.
-- `paint.js` contains the original brush drawings, the name lettering, and the monochrome ink palette. Each panel is drawn on an offscreen canvas with repeatable brush marks.
-- `mural.js` animates the satellite, radio waves and stars. It suspends the animation when the page is hidden or the hero is offscreen.
-- `sculptures.js` draws the rotating and shifting project graphics over their painted backgrounds. They respond to pointer movement and keyboard focus.
+- `tools/paint.js` contains the original artwork. To update it, edit the source, open [the export page](tools/artwork.html) in a browser and save the changed WebP files in `assets/`. The site uses those files directly.
+- `mural.js` calculates the satellite flight path and handles pointer tilt. CSS animates the drift and radio waves. Motion stops when the tab is hidden or the artwork is offscreen.
+- `sculptures.js` prepares a transparent canvas when a card approaches the viewport. Its shapes respond to pointer movement and keyboard focus. The painted background stays in a separate image.
 - `script.js` handles navigation, gallery controls, project dialogs, and local time in San Francisco.
 - `style.css` defines layout, colors and typography. The font stack uses the native Apple system font on Apple devices and a locally hosted copy of [Inter](assets/inter-LICENSE.txt) elsewhere.
 
 ## Satellite animation
 
-Move the pointer across the opening section to tilt the satellite and shift the stars. Click or tap the satellite to send it on a short flight beneath the links. Keyboard users can focus the satellite and press Enter or Space.
+Move the pointer across the opening section to tilt the satellite. Click or tap the satellite to send it on a short flight beneath the links. Keyboard users can focus the satellite and press Enter or Space.
 
-The round button pauses and resumes the scene, including a flight in progress. With reduced motion enabled, the scene starts paused. Select Play to enable the satellite.
+The lower right button pauses and resumes the scene, including a flight in progress. With reduced motion enabled, the scene starts paused. Select Play to enable the satellite.
 
 ## Content
 

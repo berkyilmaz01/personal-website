@@ -6,9 +6,8 @@
   <meta name="theme-color" content="#fafaf8">
   <title>Berk Yilmaz — Co-founder &amp; CTO at Noah Labs</title>
   <meta name="description" content="Berk Yilmaz, co-founder and CTO at Noah Labs. Selected projects and research in AI developer tools, event cameras, and machine learning.">
-  <link rel="icon" type="image/svg+xml" href="assets/by.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
-  <script src="paint.js" defer></script>
   <script src="mural.js" defer></script>
   <script src="sculptures.js" defer></script>
   <script src="script.js" defer></script>
@@ -23,7 +22,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="header">
     <div class="wrap header-row">
-      <a href="#overview" class="brand" aria-label="Berk Yilmaz home"><img width="40" height="25" src="assets/by.svg" alt=""></a>
+      <a href="#overview" class="brand" aria-label="Berk Yilmaz home">Berk Yilmaz</a>
       <nav aria-label="Main" id="navigation">
         <a href="#overview" aria-current="location">Overview</a>
         <a href="#work">Work</a>
@@ -39,16 +38,23 @@
 
   <main id="main">
     <section id="overview" aria-labelledby="name" class="hero">
-      <canvas id="mural" aria-hidden="true"></canvas>
+      <img class="backdrop" src="assets/signal.webp" alt="" width="940" height="1420">
       <div class="intro">
-        <h1 id="name"><span>Berk Yilmaz</span></h1>
+        <h1 id="name"><img src="assets/name.webp" alt="Berk Yilmaz" width="1732" height="336" fetchpriority="high"></h1>
         <p>Co-founder &amp; CTO at Noah Labs</p>
         <div class="actions">
           <a href="#work" class="pill">View my work<svg class="icon down" aria-hidden="true"><use href="#chevron"/></svg></a>
           <a href="#about" class="link">About me<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
         </div>
       </div>
-      <button class="satellite" type="button" aria-label="Fly the satellite" hidden></button>
+      <div class="orbit">
+        <div class="drift">
+          <button class="satellite" type="button" aria-label="Fly the satellite" disabled>
+            <img src="assets/satellite.webp" alt="" width="1220" height="1420" draggable="false">
+            <span class="waves" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
       <button class="motion" type="button" hidden aria-label="Pause animation" title="Pause animation">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path class="pause" d="M6 5a2 2 0 0 1 4 0v14a2 2 0 0 1-4 0zM14 5a2 2 0 0 1 4 0v14a2 2 0 0 1-4 0z"/>
@@ -68,8 +74,9 @@
         </div>
         <ul class="gallery" id="projects" aria-label="Project gallery">
           <li>
-            <a class="card" href="https://www.noahlabs.ai/">
-              <canvas class="sculpture" data-art="sentinel" aria-hidden="true"></canvas>
+            <a class="card" data-art="sentinel" href="https://www.noahlabs.ai/">
+              <img class="poster" src="assets/sentinel.webp" alt="" loading="lazy" decoding="async" width="840" height="1050">
+              <canvas class="sculpture" aria-hidden="true"></canvas>
               <span class="category">Noah Labs</span>
               <h3>Sentinel</h3>
               <span class="circle"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
@@ -81,8 +88,9 @@
             </template>
           </li>
           <li>
-            <a class="card" href="https://github.com/berkyilmaz01/SNN-SPACE">
-              <canvas class="sculpture" data-art="space" aria-hidden="true"></canvas>
+            <a class="card" data-art="space" href="https://github.com/berkyilmaz01/SNN-SPACE">
+              <img class="poster" src="assets/space.webp" alt="" loading="lazy" decoding="async" width="840" height="1050">
+              <canvas class="sculpture" aria-hidden="true"></canvas>
               <span class="category">Satellite detection</span>
               <h3>SNN-Space</h3>
               <span class="circle"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
@@ -94,8 +102,9 @@
             </template>
           </li>
           <li>
-            <a class="card" href="https://github.com/berkyilmaz01/snnCLIP">
-              <canvas class="sculpture" data-art="vision" aria-hidden="true"></canvas>
+            <a class="card" data-art="vision" href="https://github.com/berkyilmaz01/snnCLIP">
+              <img class="poster" src="assets/vision.webp" alt="" loading="lazy" decoding="async" width="840" height="1050">
+              <canvas class="sculpture" aria-hidden="true"></canvas>
               <span class="category">Image reconstruction</span>
               <h3>SNN-CLIP</h3>
               <span class="circle"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
@@ -107,8 +116,9 @@
             </template>
           </li>
           <li>
-            <a class="card" href="https://github.com/berkyilmaz01/DVBridge">
-              <canvas class="sculpture" data-art="bridge" aria-hidden="true"></canvas>
+            <a class="card" data-art="bridge" href="https://github.com/berkyilmaz01/DVBridge">
+              <img class="poster" src="assets/bridge.webp" alt="" loading="lazy" decoding="async" width="840" height="1050">
+              <canvas class="sculpture" aria-hidden="true"></canvas>
               <span class="category">Camera software</span>
               <h3>DVBridge</h3>
               <span class="circle"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>

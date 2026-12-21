@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Portfolio artwork exports</title>
+<style>
+  body { font: 1rem/1.6 system-ui; margin: 3rem; }
+  a { display: block; width: fit-content; }
+</style>
+<h1>Portfolio artwork</h1>
+<p>Choose an illustration to export it as a WebP file. Place the file in the site’s assets folder.</p>
+<script src="paint.js"></script>
+<script>
+  for (const name of ['name', 'signal', 'satellite', 'sentinel', 'space', 'vision', 'bridge']) {
+    const canvas = studio[name] ? studio[name]() : studio.poster(name);
+    const link = document.createElement('a');
+    link.download = name + '.webp';
+    link.textContent = link.download;
+    document.body.append(link);
+    canvas.toBlob(blob => {
+      link.href = URL.createObjectURL(blob);
+    }, 'image/webp', .86);
+  }
+</script>
+</html>
