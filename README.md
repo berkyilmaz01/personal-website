@@ -5,24 +5,17 @@ A responsive personal portfolio with selected projects, research, and a short bi
 ## Making changes
 
 - Edit the copy, project links, and papers in `index.html`. Each project has an anchor for the card and a neighboring `template` for its detail view.
-- Adjust the palette, spacing, and layout in `style.css`. The font stack uses the native Apple system font on Apple devices and a locally hosted copy of [Inter](assets/inter-LICENSE.txt) elsewhere.
-- `silk.js` renders the interactive background in WebGL with a simpler gradient fallback. Move the pointer or drag horizontally to bend the colors. Click or tap for a ripple. Pick a palette at the bottom of the hero or use the pause control to freeze the scene.
-- `sculptures.js` draws the project graphics on canvas. They respond to pointer movement and keyboard focus.
+- `paint.js` contains the original brush drawings, the name lettering, and the monochrome ink palette. Each panel is drawn on an offscreen canvas with repeatable brush marks.
+- `mural.js` handles the satellite, the visitor’s strokes and the flight controls. The animation sleeps when the mural is offscreen. Reduced motion starts it paused.
+- `sculptures.js` draws the rotating and shifting project graphics over their painted backgrounds. They respond to pointer movement and keyboard focus.
 - `script.js` handles navigation, gallery controls, project dialogs, and local time in San Francisco.
+- `style.css` defines layout, colors and typography. The font stack uses the native Apple system font on Apple devices and a locally hosted copy of [Inter](assets/inter-LICENSE.txt) elsewhere.
 
-## Colors
+## Drawing and flying
 
-These values come from [Apple’s homepage stylesheet](https://www.apple.com/v/homepage/a/styles/main.built.css).
+The name, satellite and project posters are all drawn in code. Drag the satellite, tap to mark a star or sketch a path for it to follow. On touchscreens, select **Draw a flight path** to draw in any direction, then **Done** to return to regular scrolling.
 
-| Role | Color |
-| --- | --- |
-| Primary text | `#1D1D1F` |
-| Secondary text | `#6E6E73` |
-| Light background and dark-theme text | `#F5F5F7` |
-| Button fill and focus ring | `#0071E3` |
-| Button hover and active | `#0076DF` and `#006EDB` |
-| Links on light and dark surfaces | `#0066CC` and `#2997FF` |
-| White and black backgrounds | `#FFFFFF` and `#000000` |
+Use the paper plane to fly the last route again or to try the dashed example path. The back arrow undoes a mark and the bin clears the page. Drawings stay in memory until the page reloads. Nothing is uploaded. Pause freezes motion, and Escape exits drawing or ends the current flight.
 
 ## Content
 
@@ -32,4 +25,4 @@ Profile details come from [GitHub](https://github.com/berkyilmaz01). Background 
 
 Open the page on desktop and at a narrow phone width. Check each section link, swipe the project gallery or use its arrows, and open each project's detail view. With keyboard focus on a project, use the arrow keys to move between cards, Enter to open, and Escape to close.
 
-Verify that all four palettes work while the animation is paused. With reduced motion enabled in system preferences, the background starts paused and the project drawings stay still.
+Test drawing, undo, clear and flight replay on desktop and touch. With reduced motion enabled in system preferences, the background starts paused and the project drawings stay still.
