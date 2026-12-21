@@ -1,6 +1,6 @@
 # Berk Yilmaz
 
-A responsive personal portfolio with selected projects, research, and a short bio. Open [index.html](index.html) in a browser. The site runs from disk or any static web host, including a subdirectory. It has no build step or external runtime dependencies.
+A responsive personal portfolio with selected projects, research, media appearances, and a short bio. Open [index.html](index.html) in a browser. The site runs from disk or any static web host, including a subdirectory. It has no build step or external runtime dependencies.
 
 ## Making changes
 
@@ -16,6 +16,12 @@ A responsive personal portfolio with selected projects, research, and a short bi
 Drag the top note sideways or use the arrows to move through the stack. With keyboard focus on the stack, use Left and Right to turn the notes or Home and End to jump to the first and last ones. Open a note to read the Sentinel or SNN-Space project details or to visit the biography. The ink illustrations live in `assets/terminal.svg`, `assets/lens.svg` and `assets/orbit.svg`.
 
 The satellite drifts in place independently of the highlights. The lower right button pauses and resumes the artwork. With reduced motion enabled, the scene starts paused and the highlight text changes instantly.
+
+## Media
+
+The [Media section](index.html#media) highlights the CNBC-e clip and The Digital Executive interview. Each illustration opens the first recording link. The other links open alternate formats of the same interview. The artwork lives in `assets/television.svg` and `assets/microphone.svg`. Playback stays on the publisher’s site so browsing the portfolio never loads third-party players.
+
+Add coverage in the `.press` list in `index.html`. Each entry links to the original source and summarizes its topic in Berk’s voice. The undated Google Cloud case study leads the list, followed by dated coverage in reverse chronological order. Use the publication month for dates and keep multiple formats of one appearance together.
 
 ## Content
 

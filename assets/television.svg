@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="shade" width="3.1" height="3.1" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <path d="M0 0v4" stroke-width="2.4"/>
+    </pattern>
+  </defs>
+  <path d="m9 153 81-17 103 6-17 11-65 13-83-4 32-8Z" stroke="none" fill="url(#shade)"/>
+  <g stroke-width="1.65">
+    <path d="m10 157 24-3m6 11 67 3 66-14m-95 3 105-12M40 151l-28 1m7-5 39-4"/>
+    <path d="m47 130 12 1-8 23-7 1zm86 8 7 21h-7l-13-22m36-16 6 23-6 1-10-15" fill="#141414"/>
+    <path d="M84 51 53 13m32 39 35-42" stroke-width="2.9"/>
+    <path d="m87 45 20-24m-27 28L61 24M48 10c1-6 8-3 7 1-1 5-8 5-7-1Zm70-3c2-5 9-2 6 3-1 3-9 1-6-3Z" fill="#141414"/>
+    <path d="M67 50c3-15 30-13 34 2" fill="#141414"/>
+    <path d="M27 52 68 43l102 5 1 3 5 76-35 20-111-7-3-4Z" fill="#fff" stroke-width="3.2"/>
+    <path d="M140 56 170 48l6 79-36 20Z" fill="url(#shade)" stroke-width="3"/>
+    <path d="M26 52q12-1 113 4l2 90-111-6-1-5Z" fill="#fff" stroke-width="2.8"/>
+    <path d="m25 59 2 78 103 12m15-89 1 79 27-14m-109-84 98 5M33 51l111 4 22-5"/>
+    <path d="m151 73 1 19m3-21 1 19m4-21 1 19m3-21 1 20" stroke-width="2.6"/>
+    <path d="M40 62q29-3 66 3l1 63-69-2Z" stroke-width="4"/>
+    <path d="M46 63q-10 0-10 11l2 40q0 13 11 13l46 3q13 0 13-10l-1-44q0-10-10-11Z" fill="#141414" stroke-width="3"/>
+    <path d="M47 122q-5-1-5-10l-1-31q-1-13 10-13l31 1m6 56q14 2 15-7V91" stroke="white"/>
+    <path d="m62 81 26 16-25 14Z" stroke="white" fill="white" stroke-width="2.1"/>
+    <path d="m65 82 25 14-20 14m-23-33 3-4m-4 12 9-12" stroke="white"/>
+    <path d="M112 58q1 43 3 81m-80-7 71 4m13-60c-2-10 12-12 14-2s-13 12-14 2Zm1 20c-2-9 11-10 12-2s-11 11-12 2Z" stroke-width="2.4"/>
+    <path d="m121 80 9-10m-8 21 8 8m-10 12 12 1m-12 4 12 1m-12 4 12 1m-12 4 11 1m-10 4 11 1" stroke-width="2.9"/>
+    <path d="m13 42 6 5M8 54l9 1m156-16 9-12m-2 22 13-4" stroke-width="3.2"/>
+  </g>
+</svg>
