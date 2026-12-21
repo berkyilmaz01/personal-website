@@ -1,4 +1,4 @@
-// The browser animates the artwork as separate layers. Only pointer tilt needs JS frames.
+// The artwork drifts in place. Only pointer tilt needs JavaScript frames.
 (() => {
   const hero = document.querySelector('.hero');
   const intro = hero.querySelector('.intro');
@@ -10,8 +10,7 @@
   const stacked = matchMedia('(max-width: 720px), (max-aspect-ratio: 1/1)');
   let playing = !reduced.matches;
   let visible = false;
-  let flight = null;
-  let width, height, route;
+  let width, height;
   let targetX = 0, targetY = 0, x = 0, y = 0;
   let frame = 0, last = 0;
 
@@ -19,21 +18,14 @@
     width = hero.clientWidth;
     height = hero.clientHeight;
     const top = document.querySelector('.header').offsetHeight;
-    const floor = intro.offsetTop + intro.offsetHeight / 2;
+    const floor = intro.offsetTop + intro.offsetHeight;
     const tall = stacked.matches;
-    const h = tall ? Math.min((height-top)*.565, width*1.08) : (height-top)*1.025;
+    const h = tall ? Math.min(height-floor-10, (height-top)*.56, width*1.08) : (height-top)*1.025;
     const w = tall ? Math.min(width*.78, h*.84) : Math.min(width*.437, h*1.04);
     const dockX = width - w*173/470;
     const dockY = height - h*343/710;
     const sx = Math.min(w/470, h/540);
     const sy = Math.max(h/710, sx*.9);
-    const band = height - floor;
-    route = {
-      dx: width*(tall ? .23 : .2) - dockX,
-      dy: floor + band*(tall ? .46 : .52) - dockY,
-      bend: band*.085,
-      scale: Math.min(.61, .34*band/(265*Math.max(sx,sy)), 155/(470*sx))
-    };
 
     backdrop.style.width = w+'px';
     backdrop.style.height = h+'px';
@@ -43,23 +35,6 @@
     orbit.style.setProperty('--bob', h*.018+'px');
     ship.style.setProperty('--sx', sx);
     ship.style.setProperty('--sy', sy);
-    if (flight) flight.effect.setKeyframes(flightPath());
-  }
-
-  // Keep the arc in the space below the links, including after a resize.
-  function flightPath() {
-    const { dx, dy, bend, scale } = route;
-    return Array.from({length: 81}, (_, i) => {
-      const angle = Math.PI*i/80;
-      const sweep = Math.sin(angle)**2;
-      const bank = Math.sin(2*angle);
-      const away = 1 - (1-sweep)**5;
-      const tx = dx*sweep;
-      const ty = (dy + bend*bank)*away;
-      const turn = .49*bank + .18*sweep;
-      const zoom = 1 + (scale-1)*away;
-      return {transform: `translate(${tx}px,${ty}px) rotate(${turn}rad) scale(${zoom})`};
-    });
   }
 
   function easeTilt(now) {
@@ -86,10 +61,8 @@
     const running = playing && visible && !document.hidden;
     orbit.classList.toggle('running', running);
     if (running) {
-      flight?.play();
       aim(targetX,targetY);
     } else {
-      flight?.pause();
       cancelAnimationFrame(frame);
       frame = 0;
     }
@@ -100,21 +73,16 @@
     motion.title = playing ? 'Pause animation' : 'Play animation';
     motion.setAttribute('aria-label', motion.title);
     motion.classList.toggle('paused', !playing);
-    ship.disabled = !playing;
     syncMotion();
   }
 
   hero.addEventListener('pointermove', event => {
     if (event.pointerType !== 'touch' && playing) {
+      if (event.target.closest('.highlights')) return aim(0,0);
       aim(event.clientX/width-.5, event.pageY/height-.5);
     }
   });
   hero.addEventListener('pointerleave', () => aim(0,0));
-  ship.addEventListener('click', () => {
-    if (flight) return;
-    flight = orbit.animate(flightPath(), 3200);
-    flight.onfinish = () => { flight = null; };
-  });
   motion.addEventListener('click', () => setPlaying(!playing));
   reduced.addEventListener('change', () => setPlaying(!reduced.matches));
   document.addEventListener('visibilitychange', syncMotion);

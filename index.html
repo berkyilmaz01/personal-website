@@ -46,13 +46,31 @@
           <a href="#work" class="pill">View my work<svg class="icon down" aria-hidden="true"><use href="#chevron"/></svg></a>
           <a href="#about" class="link">About me<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
         </div>
+        <section class="highlights" aria-label="Career highlights">
+          <div class="topics" role="tablist" aria-label="Career highlights">
+            <button role="tab" id="building" aria-selected="true" aria-controls="now">Building now</button>
+            <button role="tab" id="vision" aria-selected="false" aria-controls="detection" tabindex="-1">Computer vision</button>
+            <button role="tab" id="background" aria-selected="false" aria-controls="orbit-work" tabindex="-1">Beyond software</button>
+          </div>
+          <div class="stories">
+            <div role="tabpanel" id="now" aria-labelledby="building" tabindex="0">
+              I lead the team building <span><a href="https://www.noahlabs.ai/" data-project="sentinel">Sentinel</a>.</span> We help developers use AI without sending their code to the cloud.
+            </div>
+            <div role="tabpanel" id="detection" aria-labelledby="vision" tabindex="0" inert>
+              A satellite can be just one pixel wide. In <span><a href="https://github.com/berkyilmaz01/SNN-SPACE" data-project="space">SNN-Space</a>,</span> I used a spiking neural network to follow its trail.
+            </div>
+            <div role="tabpanel" id="orbit-work" aria-labelledby="background" tabindex="0" inert>
+              I studied electrical engineering at Columbia and worked on a <strong>NASA-supported project</strong> exploring how to join metal parts in orbit.
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="orbit">
+      <div class="orbit" aria-hidden="true">
         <div class="drift">
-          <button class="satellite" type="button" aria-label="Fly the satellite" disabled>
+          <div class="satellite">
             <img src="assets/satellite.webp" alt="" width="1220" height="1420" draggable="false">
             <span class="waves" aria-hidden="true"><i></i><i></i><i></i></span>
-          </button>
+          </div>
         </div>
       </div>
       <button class="motion" type="button" hidden aria-label="Pause animation" title="Pause animation">

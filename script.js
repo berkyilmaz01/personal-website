@@ -75,6 +75,76 @@ next.addEventListener('click', () => gallery.scrollBy({ left: stride }));
 gallery.addEventListener('scroll', updateControls, { passive: true });
 new ResizeObserver(measureGallery).observe(gallery);
 
+// The tabs and the artwork are independent. The underline follows the selected label.
+const topics = document.querySelector('.topics');
+const tabs = [...topics.querySelectorAll('[role="tab"]')];
+const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+const stories = document.querySelector('.stories');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let selected = 0;
+
+function alignUnderline() {
+  const tab = tabs[selected];
+  topics.style.setProperty('--offset', tab.offsetLeft+'px');
+  topics.style.setProperty('--length', tab.offsetWidth);
+}
+const labels = new ResizeObserver(alignUnderline);
+labels.observe(topics);
+tabs.forEach(tab => labels.observe(tab));
+
+function selectTab(index) {
+  if (selected === index) return;
+  const previousPanel = panels[selected];
+  const moveFocus = previousPanel.contains(document.activeElement);
+  previousPanel.getAnimations().forEach(animation => animation.cancel());
+  previousPanel.inert = true;
+  tabs[selected].tabIndex = -1;
+  tabs[selected].setAttribute('aria-selected', 'false');
+  selected = index;
+  tabs[index].tabIndex = 0;
+  tabs[index].setAttribute('aria-selected', 'true');
+  panels[index].inert = false;
+  if (moveFocus) tabs[index].focus({ preventScroll: true });
+  topics.classList.add('ready');
+  alignUnderline();
+  if (!reduced.matches) {
+    panels[index].animate([{ opacity: .7 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+  }
+}
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(index));
+});
+topics.addEventListener('keydown', event => {
+  let index;
+  switch (event.key) {
+    case 'ArrowRight': index = (selected+1) % tabs.length; break;
+    case 'ArrowLeft': index = (selected+tabs.length-1) % tabs.length; break;
+    case 'Home': index = 0; break;
+    case 'End': index = tabs.length-1; break;
+    default: return;
+  }
+  event.preventDefault();
+  selectTab(index);
+  tabs[index].focus({ preventScroll: true });
+});
+
+// Horizontal swipes change stories. Vertical pans and pinch zoom stay native.
+let swipe;
+stories.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'mouse' || !event.isPrimary) return;
+  swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+});
+stories.addEventListener('pointercancel', () => { swipe = null; });
+stories.addEventListener('pointerup', event => {
+  if (event.pointerId !== swipe?.id) return;
+  const dx = event.clientX-swipe.x;
+  const dy = event.clientY-swipe.y;
+  swipe = null;
+  if (Math.abs(dx) < Math.max(32, Math.abs(dy)*1.5)) return;
+  selectTab((selected + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length);
+});
+
 // Each card is a link to the original project even without JavaScript.
 const dialog = document.querySelector('#project');
 const cards = [...gallery.querySelectorAll('.card')];
@@ -89,9 +159,10 @@ cards.forEach((card, index) => {
       gallery.scrollBy({ left: item.left - bounds.left - inset });
     }
   });
-  card.addEventListener('click', event => {
+  function openProject(event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal) return;
     event.preventDefault();
+    event.currentTarget.focus({ preventScroll: true });
     const link = dialog.querySelector('a');
     link.href = card.href;
     link.querySelector('span').textContent = link.hostname === 'github.com' ? 'View on GitHub' : 'Visit Noah Labs';
@@ -115,7 +186,13 @@ cards.forEach((card, index) => {
     dialog.querySelector('.description').replaceChildren(card.nextElementSibling.content.cloneNode(true));
     dialog.showModal();
     dialog.scrollTop = 0;
-  });
+  }
+  card.addEventListener('click', openProject);
+  const highlight = stories.querySelector(`[data-project="${card.dataset.art}"]`);
+  if (highlight) {
+    highlight.setAttribute('aria-haspopup', 'dialog');
+    highlight.addEventListener('click', openProject);
+  }
   card.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();

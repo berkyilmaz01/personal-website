@@ -186,5 +186,13 @@
       if (!isIntersecting) resetters.get(target)?.();
     }
   }, { rootMargin: '250px' });
-  document.querySelectorAll('.sculpture').forEach(canvas => observer.observe(canvas));
+  // Highlights can open a project before its gallery card has scrolled into view.
+  document.querySelectorAll('.sculpture').forEach(canvas => {
+    const card = canvas.closest('.card');
+    if (document.querySelector(`[data-project="${card.dataset.art}"]`)) {
+      card.querySelector('.poster').loading = 'eager';
+      resetters.set(canvas, setup(canvas));
+    }
+    observer.observe(canvas);
+  });
 })();
