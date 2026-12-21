@@ -13,7 +13,7 @@ A responsive personal portfolio with selected projects, research, and a short bi
 
 ## Career highlights and motion
 
-Select a topic, use the arrow keys, or swipe across the story. Home and End jump to the first and last tabs. The Sentinel and SNN-Space links open the same details as their project cards.
+Drag the top note sideways or use the arrows to move through the stack. With keyboard focus on the stack, use Left and Right to turn the notes or Home and End to jump to the first and last ones. Open a note to read the Sentinel or SNN-Space project details or to visit the biography. The ink illustrations live in `assets/terminal.svg`, `assets/lens.svg` and `assets/orbit.svg`.
 
 The satellite drifts in place independently of the highlights. The lower right button pauses and resumes the artwork. With reduced motion enabled, the scene starts paused and the highlight text changes instantly.
 
@@ -25,4 +25,4 @@ Profile details come from [GitHub](https://github.com/berkyilmaz01). Background 
 
 Open the page on desktop and at a narrow phone width. Check each section link, swipe the project gallery or use its arrows, and open each project's detail view. With keyboard focus on a project, use the arrow keys to move between cards, Enter to open, and Escape to close.
 
-Switch highlights on desktop and touch, check that the satellite stays anchored, then test pause and resume. Check that scrolling works across the artwork. With reduced motion enabled in system preferences, the background starts paused and the project drawings stay still.
+Turn the notes with a mouse, touch and a keyboard. Check that the satellite stays anchored, then test pause and resume. Check that scrolling works across the artwork. With reduced motion enabled in system preferences, the background starts paused and the project drawings stay still.

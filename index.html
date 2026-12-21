@@ -16,6 +16,10 @@
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="turn" viewBox="0 0 44 32">
+      <path d="M3 19Q19 14 40 16M26 5l14 11-13 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+      <path d="M6 20q14-3 33-3M28 6l13 9-11 10" fill="none" stroke="currentColor"/>
+    </symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
   </svg>
 
@@ -46,23 +50,36 @@
           <a href="#work" class="pill">View my work<svg class="icon down" aria-hidden="true"><use href="#chevron"/></svg></a>
           <a href="#about" class="link">About me<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
         </div>
-        <section class="highlights" aria-label="Career highlights">
-          <div class="topics" role="tablist" aria-label="Career highlights">
-            <button role="tab" id="building" aria-selected="true" aria-controls="now">Building now</button>
-            <button role="tab" id="vision" aria-selected="false" aria-controls="detection" tabindex="-1">Computer vision</button>
-            <button role="tab" id="background" aria-selected="false" aria-controls="orbit-work" tabindex="-1">Beyond software</button>
+        <section class="highlights" aria-label="Career highlights" aria-roledescription="carousel">
+          <button class="turn back" aria-label="Previous highlight" aria-controls="stories">
+            <svg aria-hidden="true"><use href="#turn"/></svg>
+          </button>
+          <div id="stories" class="stories" aria-live="polite" aria-atomic="true">
+            <a class="note" data-depth="0" href="https://www.noahlabs.ai/" data-project="sentinel" draggable="false">
+              <img src="assets/terminal.svg" alt="" width="160" height="132" draggable="false">
+              <span>
+                <strong>Building Sentinel <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                I lead the team behind an AI coding tool for companies whose code can’t leave their network.
+              </span>
+            </a>
+            <a class="note" data-depth="1" href="https://github.com/berkyilmaz01/SNN-SPACE" data-project="space" draggable="false" inert>
+              <img src="assets/lens.svg" alt="" width="160" height="132" draggable="false">
+              <span>
+                <strong>A one-pixel satellite <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                For SNN-Space, I adapted a spiking neural network to spot satellite trails in event camera data.
+              </span>
+            </a>
+            <a class="note" data-depth="2" href="#about" draggable="false" inert>
+              <img src="assets/orbit.svg" alt="" width="160" height="132" draggable="false">
+              <span>
+                <strong>Metal in orbit <svg class="icon down" aria-hidden="true"><use href="#chevron"/></svg></strong>
+                I studied electrical engineering at Columbia and worked on a NASA-supported project to join metal parts in orbit.
+              </span>
+            </a>
           </div>
-          <div class="stories">
-            <div role="tabpanel" id="now" aria-labelledby="building" tabindex="0">
-              I lead the team building <span><a href="https://www.noahlabs.ai/" data-project="sentinel">Sentinel</a>.</span> We help developers use AI without sending their code to the cloud.
-            </div>
-            <div role="tabpanel" id="detection" aria-labelledby="vision" tabindex="0" inert>
-              A satellite can be just one pixel wide. In <span><a href="https://github.com/berkyilmaz01/SNN-SPACE" data-project="space">SNN-Space</a>,</span> I used a spiking neural network to follow its trail.
-            </div>
-            <div role="tabpanel" id="orbit-work" aria-labelledby="background" tabindex="0" inert>
-              I studied electrical engineering at Columbia and worked on a <strong>NASA-supported project</strong> exploring how to join metal parts in orbit.
-            </div>
-          </div>
+          <button class="turn forward" aria-label="Next highlight" aria-controls="stories">
+            <svg aria-hidden="true"><use href="#turn"/></svg>
+          </button>
         </section>
       </div>
       <div class="orbit" aria-hidden="true">

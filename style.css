@@ -215,56 +215,103 @@ h1 img { width: min(53vw, 110svh, 1050px); height: auto; }
 }
 .intro .pill:hover { transform: rotate(-2deg) translateY(-2px); background: #333; }
 
-/* Career highlights */
+/* Three illustrated notes share the same footprint. */
 .highlights {
-  width: min(90%, 790px);
-  margin: clamp(38px, 6svh, 75px) auto 0;
+  width: min(97%, 720px);
+  margin: clamp(42px, 6.6svh, 76px) auto 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: clamp(12px, 1.4vw, 26px);
+  align-items: center;
   pointer-events: auto;
   text-align: left;
 }
-.topics {
+.turn {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  z-index: 1;
+  border-radius: 50%;
+  transition: transform .24s var(--ease);
+}
+.turn svg { width: 36px; height: 28px; }
+.turn.back svg { transform: scaleX(-1); }
+.stories {
+  display: grid;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.note {
+  --angle: -1deg;
+  --shift: 0px;
+  grid-area: 1 / 1;
   position: relative;
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: 21px 5% 21px 3.5%;
+  border: 1px solid #16161644;
+  border-radius: 2px;
+  background: linear-gradient(108deg, #f7f7f5, #fff 55%, #fafaf9);
+  box-shadow: 0 2px 3px #0001, 0 6px 15px -7px #14141432;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.37;
+  letter-spacing: -.021em;
+  transform: translateY(var(--shift)) rotate(var(--angle));
+  transform-origin: center;
+}
+.note[data-depth="0"] { z-index: 3; }
+.note[data-depth="1"] {
+  --angle: 2.2deg;
+  --shift: 4px;
+  z-index: 2;
+  background: #ebebe8;
+}
+.note[data-depth="2"] {
+  --angle: -3.4deg;
+  --shift: 6px;
+  z-index: 1;
+  background: #f5f5f3;
+}
+.note[inert]:not(.leaving) > * { visibility: hidden; }
+.note.leaving > * { animation: tuck .46s step-end forwards; }
+@keyframes tuck { 0% { visibility: visible; } 40%, 100% { visibility: hidden; } }
+.note img { width: 100%; height: auto; pointer-events: none; }
+.note strong {
   display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #14141430;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 1.28em;
+  font-weight: 635;
+  line-height: 1.15;
+  letter-spacing: -.035em;
 }
-.topics button {
-  min-height: 46px;
-  color: #646464;
-  font-size: clamp(14px, 1.2vw, 18px);
-  font-weight: 560;
-  letter-spacing: -.025em;
-  transition: color .2s;
-}
-.topics button:is(:hover, :focus-visible, [aria-selected="true"]) { color: var(--ink); }
-.topics::after {
+.note .icon { width: .83em; height: .83em; transition: translate .25s var(--ease); }
+/* A strip of torn translucent tape holds the sketch to the sheet. */
+.note:is([data-depth="0"],.leaving)::before {
   content: "";
   position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 1px;
-  height: 2px;
-  background: currentColor;
-  transform-origin: left;
-  transform: translateX(var(--offset, 0px)) scaleX(var(--length, 0));
+  top: -9px;
+  left: 7.5%;
+  width: 19%;
+  height: 22px;
+  transform: rotate(-5deg);
+  background: repeating-linear-gradient(90deg,#cacac8aa 0 1px,#ccccca99 1px 3px);
+  clip-path: polygon(0 2%,100% 0,98% 14%,100% 23%,98% 38%,99% 48%,98% 68%,100% 74%,99% 88%,100% 99%,1% 100%,2% 88%,0 75%,2% 59%,0 51%,1% 32%,0 23%,2% 12%);
 }
-.topics.ready::after { transition: transform .32s var(--ease); }
-.stories {
-  margin-top: 18px;
-  display: grid;
-  font-size: clamp(18px, 1.54vw, 25px);
-  font-weight: 420;
-  line-height: 1.4;
-  letter-spacing: -.022em;
-  touch-action: pan-y pinch-zoom;
+@media (hover: hover) {
+  .note[data-depth="0"]:hover .icon { translate: 3px -2px; }
+  .note[data-depth="0"]:hover .down { translate: 0 3px; }
+  .turn.back:hover { transform: translateX(-4px); }
+  .turn.forward:hover { transform: translateX(4px); }
 }
-/* Size the row to the longest entry so changing tabs never shifts the hero. */
-.stories > div { grid-area: 1 / 1; text-wrap: balance; }
-.stories > [inert] { visibility: hidden; }
-.stories span { display: inline-block; white-space: nowrap; }
-.stories a, .stories strong { font-weight: 610; }
-.stories a { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1.5px; }
-.stories a:hover { text-decoration-thickness: 2.5px; }
+.turn:active { transform: scale(.9); }
+.stories.dragging, .stories.dragging .note { cursor: grabbing; }
 
 /* Keep the satellite anchored over the illustration. */
 .orbit, .drift { position: absolute; width: 0; height: 0; }
@@ -503,16 +550,15 @@ button.close:enabled:hover { background: #171717; }
   h1 img { width: min(70vw,800px); }
 }
 @media (max-width: 720px), (max-aspect-ratio: 1/1) {
-  .hero { height: clamp(805px, 97svh, 1100px); }
+  .hero { height: clamp(826px, 100svh, 1120px); }
   .intro {
     width: 100%;
     top: calc(var(--nav-height) + clamp(26px, 5svh, 72px));
     left: 0;
     transform: none;
   }
-  .highlights { width: min(87%, 610px); margin-top: clamp(26px, 4svh, 42px); }
-  .topics button { font-size: clamp(12px, 3.45vw, 16px); }
-  .stories { margin-top: 13px; font-size: clamp(16px, 4.5vw, 20px); line-height: 1.36; }
+  .highlights { width: min(94%, 670px); margin-top: clamp(39px, 5.5svh, 56px); }
+  .note { font-size: 16px; }
   .orbit { top: 75%; left: 74%; }
   .backdrop { height: 52%; width: 78%; }
   .satellite { scale: var(--sx, .62) var(--sy, .62); }
@@ -588,8 +634,32 @@ button.close:enabled:hover { background: #171717; }
   .card { padding: 24px; }
   .card h3 { font-size: 30px; }
 }
+@media (max-width: 600px), (min-width: 721px) and (max-width: 980px) and (min-aspect-ratio: 1/1) {
+  .highlights { position: relative; display: block; width: 85%; }
+  .turn {
+    position: absolute;
+    top: calc(50% - 21px);
+    width: 42px;
+    height: 42px;
+    background: var(--canvas);
+    border: 1px solid #14141442;
+    box-shadow: 0 2px 6px #14141414;
+  }
+  .turn.back { left: -23px; }
+  .turn.forward { right: -23px; }
+  .turn svg { width: 23px; height: 22px; }
+  .note {
+    font-size: clamp(14px, 3.7vw, 16px);
+    padding: 20px 25px;
+    grid-template-columns: 25% 1fr;
+    gap: 4%;
+    min-height: 138px;
+  }
+  .note strong { font-size: 1.17em; gap: 3px; }
+  .note[data-depth="0"]::before { width: 24%; }
+}
 @media (max-width: 370px) {
-  .highlights { width: 89%; }
+  .note { padding-inline: 21px; grid-template-columns: 22% 1fr; }
   .gallery-controls { gap: 5px; }
   .gallery-controls .circle { width: 30px; height: 30px; }
   .card { padding: 19px; }

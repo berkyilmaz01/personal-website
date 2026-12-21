@@ -20,7 +20,7 @@
     const top = document.querySelector('.header').offsetHeight;
     const floor = intro.offsetTop + intro.offsetHeight;
     const tall = stacked.matches;
-    const h = tall ? Math.min(height-floor-10, (height-top)*.56, width*1.08) : (height-top)*1.025;
+    const h = tall ? Math.min(height-floor-32, (height-top)*.56, width*1.08) : (height-top)*1.025;
     const w = tall ? Math.min(width*.78, h*.84) : Math.min(width*.437, h*1.04);
     const dockX = width - w*173/470;
     const dockY = height - h*343/710;

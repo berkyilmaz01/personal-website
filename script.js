@@ -75,75 +75,115 @@ next.addEventListener('click', () => gallery.scrollBy({ left: stride }));
 gallery.addEventListener('scroll', updateControls, { passive: true });
 new ResizeObserver(measureGallery).observe(gallery);
 
-// The tabs and the artwork are independent. The underline follows the selected label.
-const topics = document.querySelector('.topics');
-const tabs = [...topics.querySelectorAll('[role="tab"]')];
-const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-const stories = document.querySelector('.stories');
+// A stack of notes. Keep only the front link in the focus order.
+const highlights = document.querySelector('.highlights');
+const stories = highlights.querySelector('.stories');
+const notes = [...stories.children];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let selected = 0;
+let drag = null;
+let suppressClick = false;
 
-function alignUnderline() {
-  const tab = tabs[selected];
-  topics.style.setProperty('--offset', tab.offsetLeft+'px');
-  topics.style.setProperty('--length', tab.offsetWidth);
-}
-const labels = new ResizeObserver(alignUnderline);
-labels.observe(topics);
-tabs.forEach(tab => labels.observe(tab));
-
-function selectTab(index) {
-  if (selected === index) return;
-  const previousPanel = panels[selected];
-  const moveFocus = previousPanel.contains(document.activeElement);
-  previousPanel.getAnimations().forEach(animation => animation.cancel());
-  previousPanel.inert = true;
-  tabs[selected].tabIndex = -1;
-  tabs[selected].setAttribute('aria-selected', 'false');
-  selected = index;
-  tabs[index].tabIndex = 0;
-  tabs[index].setAttribute('aria-selected', 'true');
-  panels[index].inert = false;
-  if (moveFocus) tabs[index].focus({ preventScroll: true });
-  topics.classList.add('ready');
-  alignUnderline();
-  if (!reduced.matches) {
-    panels[index].animate([{ opacity: .7 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+function finishTurn() {
+  for (const note of notes) {
+    note.getAnimations().forEach(animation => animation.cancel());
+    note.classList.remove('leaving');
   }
 }
 
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTab(index));
-});
-topics.addEventListener('keydown', event => {
-  let index;
-  switch (event.key) {
-    case 'ArrowRight': index = (selected+1) % tabs.length; break;
-    case 'ArrowLeft': index = (selected+tabs.length-1) % tabs.length; break;
-    case 'Home': index = 0; break;
-    case 'End': index = tabs.length-1; break;
-    default: return;
-  }
+function turn(step) {
+  if (drag) return;
+  finishTurn();
+  const old = notes[selected];
+  const transferFocus = document.activeElement === old;
+  const start = getComputedStyle(old).transform;
+  old.style.transform = '';
+  selected = (selected + step + notes.length) % notes.length;
+  notes.forEach((note, i) => {
+    note.dataset.depth = (i - selected + notes.length) % notes.length;
+    note.inert = i !== selected;
+  });
+  const top = notes[selected];
+  if (transferFocus) top.focus({ preventScroll: true });
+  if (reduced.matches) return;
+
+  // The departing sheet tips out, slips behind the stack, then settles.
+  const direction = Math.sign(step);
+  const distance = Math.min(stories.clientWidth * .28, innerWidth * .115);
+  const out = `translate(${-direction*distance}px,-8px) rotate(${-direction*7}deg)`;
+  const end = getComputedStyle(old).transform;
+  old.classList.add('leaving');
+  const flip = old.animate([
+    {transform: start, zIndex: 4},
+    {transform: out, zIndex: 4, offset: .43},
+    {transform: out, zIndex: 0, offset: .44},
+    {transform: end, zIndex: 0}
+  ], { duration: 460, easing: 'cubic-bezier(.35,0,.28,1)' });
+  flip.onfinish = () => old.classList.remove('leaving');
+  top.animate([
+    { transform: `translateY(5px) rotate(${direction*2}deg)` },
+    { transform: 'translateY(-3px) rotate(-1.6deg)', offset: .7 },
+    { transform: 'rotate(-1deg)' }
+  ], { duration: 440, easing: 'ease-out' });
+}
+
+highlights.querySelector('.back').addEventListener('click', () => turn(-1));
+highlights.querySelector('.forward').addEventListener('click', () => turn(1));
+highlights.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
   event.preventDefault();
-  selectTab(index);
-  tabs[index].focus({ preventScroll: true });
+  if (event.key === 'Home' && selected) turn(-selected);
+  if (event.key === 'End' && selected !== notes.length-1) turn(notes.length-1-selected);
+  if (event.key.startsWith('Arrow')) turn(event.key === 'ArrowLeft' ? -1 : 1);
 });
 
-// Horizontal swipes change stories. Vertical pans and pinch zoom stay native.
-let swipe;
+// Tap opens a link. A horizontal drag turns the page and leaves vertical scrolling native.
 stories.addEventListener('pointerdown', event => {
-  if (event.pointerType === 'mouse' || !event.isPrimary) return;
-  swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  if (event.button !== 0 || !event.isPrimary) return;
+  finishTurn();
+  suppressClick = false;
+  notes[selected].setPointerCapture(event.pointerId);
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: stories.clientWidth };
 });
-stories.addEventListener('pointercancel', () => { swipe = null; });
-stories.addEventListener('pointerup', event => {
-  if (event.pointerId !== swipe?.id) return;
-  const dx = event.clientX-swipe.x;
-  const dy = event.clientY-swipe.y;
-  swipe = null;
-  if (Math.abs(dx) < Math.max(32, Math.abs(dy)*1.5)) return;
-  selectTab((selected + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length);
+stories.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  const dx = event.clientX-drag.x;
+  if (!drag.active) {
+    if (Math.abs(dx) < Math.max(6, Math.abs(event.clientY-drag.y)*1.25)) return;
+    stories.classList.add('dragging');
+    drag.active = true;
+    suppressClick = true;
+  }
+  if (reduced.matches) return;
+  const fraction = Math.tanh(dx / drag.width * 2);
+  notes[selected].style.transform = `translateX(${fraction*24}%) rotate(${fraction*7-1}deg)`;
 });
+
+function release(event) {
+  if (drag?.id !== event.pointerId) return;
+  const { x, active, width } = drag;
+  drag = null;
+  stories.classList.remove('dragging');
+  if (!active) return;
+  const dx = event.clientX-x;
+  if (event.type === 'pointerup' && Math.abs(dx) >= Math.min(56, width*.12)) {
+    turn(dx < 0 ? 1 : -1);
+  } else {
+    const note = notes[selected];
+    const transform = note.style.transform;
+    note.style.transform = '';
+    if (!reduced.matches) note.animate([{transform}, {transform:'rotate(-1deg)'}], {duration:230,easing:'ease-out'});
+  }
+}
+for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+  stories.addEventListener(type, release);
+}
+stories.addEventListener('click', event => {
+  if (suppressClick && event.detail) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
 
 // Each card is a link to the original project even without JavaScript.
 const dialog = document.querySelector('#project');
